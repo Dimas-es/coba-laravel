@@ -1,0 +1,64 @@
+Berikut adalah draf **Dokumen Kebutuhan Perangkat Lunak (PRD/SRS Sederhana)** untuk proyek blog kamu:
+
+---
+
+### 1. Deskripsi Proyek
+
+Membangun aplikasi web *Blog* sederhana berbasis sistem manajemen konten (CMS) yang memungkinkan penulisan artikel dengan lampiran gambar, serta sistem interaksi melalui kolom komentar. Aplikasi ini memiliki satu gerbang otentikasi terpusat yang akan mengarahkan pengguna ke antarmuka yang berbeda berdasarkan peran (*role*) mereka.
+
+### 2. Tumpukan Teknologi (Tech Stack)
+
+* **Backend:** Laravel (PHP)
+* **Database:** PostgreSQL
+* **Frontend:** Laravel Blade, Vite, Tailwind CSS (rekomendasi untuk *styling* cepat)
+* **Storage:** Local Storage (Sistem *file* bawaan Laravel untuk gambar)
+
+### 3. Aktor & Hak Akses (Role-Based Access Control)
+
+Sistem memiliki dua jenis pengguna:
+
+* **Admin:** Pemilik blog. Memiliki akses penuh ke *dashboard* manajemen konten (CRUD artikel) dan manajemen komentar (bisa menghapus komentar yang tidak pantas).
+* **User:** Pengunjung yang sudah terdaftar. Bisa membaca artikel secara penuh dan meninggalkan komentar.
+* **Guest (Tamu):** Pengunjung yang belum *login*. Hanya bisa melihat daftar artikel dan membacanya, tetapi tidak bisa berkomentar.
+
+### 4. Fitur Utama (Core Features)
+
+**A. Sistem Otentikasi & Otorisasi**
+
+* Satu halaman *Login* dan *Register* untuk semua.
+* Logika *redirect* setelah *login*:
+* Jika **Admin** ➔ Diarahkan ke *Dashboard* Admin.
+* Jika **User** ➔ Diarahkan ke Halaman Utama (Beranda Blog).
+
+
+* Proteksi URL: *User* biasa tidak bisa mengakses URL `/admin/dashboard`.
+
+**B. Manajemen Artikel (Khusus Admin)**
+
+* **Create:** Admin dapat membuat artikel baru (Judul, Konten/Body, dan Upload Gambar *Thumbnail*).
+* **Read:** Admin dapat melihat daftar seluruh artikel di tabel *dashboard*.
+* **Update:** Admin dapat mengedit teks artikel atau mengganti gambar lama dengan yang baru.
+* **Delete:** Admin dapat menghapus artikel (gambar yang terkait di dalam *storage* juga harus ikut terhapus otomatis).
+
+**C. Sistem Komentar**
+
+* Hanya pengguna yang sudah *login* (User/Admin) yang dapat mem-posting komentar di bawah sebuah artikel.
+* Nama pemberi komentar otomatis terekam berdasarkan sesi *login*.
+* Admin memiliki tombol "Hapus" pada setiap komentar untuk moderasi.
+
+**D. Antarmuka Publik (Front-End)**
+
+* **Halaman Beranda:** Menampilkan *grid/list* artikel terbaru beserta gambar *thumbnail*, judul, dan cuplikan konten.
+* **Halaman Detail Artikel:** Menampilkan gambar penuh, isi teks artikel lengkap, dan area kolom komentar di bagian bawah.
+
+### 5. Rancangan Database (Skema Awal)
+
+Untuk mengakomodasi fitur di atas, kamu akan membutuhkan 3 tabel utama di PostgreSQL:
+
+1. **Tabel `users`:** `id`, `name`, `email`, `password`, `role` (enum: 'admin', 'user').
+2. **Tabel `posts`:** `id`, `title`, `content`, `image_path`, `user_id` (relasi ke pembuat).
+3. **Tabel `comments`:** `id`, `body`, `user_id` (siapa yang komen), `post_id` (di artikel mana).
+
+---
+
+

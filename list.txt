@@ -1,0 +1,46 @@
+Tahapan Pembuatan Aplikasi Blog Laravel (Panduan Pemula/AI)
+
+Fase 1: Persiapan Proyek & Database
+1. Buat proyek Laravel baru (jika belum ada) dan masuk ke foldernya.
+2. Konfigurasi file `.env` untuk menghubungkan Laravel ke database PostgreSQL. Pastikan database PostgreSQL sudah dibuat sebelumnya.
+
+Fase 2: Autentikasi & Hak Akses (Role-Based Access Control)
+1. Install package autentikasi bawaan Laravel (disarankan menggunakan Laravel Breeze karena sangat mudah untuk pemula dan sudah mendukung Blade + Tailwind CSS).
+2. Tambahkan kolom `role` (tipe enum atau string dengan default 'user') pada file migrasi tabel `users` yang sudah ada bawaan Laravel.
+3. Jalankan perintah migrasi (`php artisan migrate`) untuk membuat tabel users di database.
+4. Buat file "Middleware" baru. Middleware ini tugasnya sebagai penjaga pintu: mengecek apakah user yang login adalah 'admin' atau bukan. Jika 'admin' boleh masuk ke halaman dashboard admin, jika bukan akan ditolak/diarahkan ke beranda.
+5. Daftarkan middleware tersebut agar bisa digunakan di rute (routes).
+6. Sesuaikan logika setelah login (Redirect Logic) agar Admin diarahkan ke `/admin/dashboard` dan User ke `/`.
+
+Fase 3: Pembuatan Struktur Database (Model & Migrasi)
+1. Buat Model dan Migrasi untuk Artikel (`Post`). Tabel ini butuh kolom: `title`, `content`, `image_path`, dan `user_id` (sebagai pembuat/relasi ke tabel users).
+2. Buat Model dan Migrasi untuk Komentar (`Comment`). Tabel ini butuh kolom: `body`, `user_id` (siapa yang komentar), dan `post_id` (komentar untuk artikel mana).
+3. Atur relasi di dalam Model (Eloquent ORM):
+   - User `hasMany` Post (Satu user punya banyak post)
+   - User `hasMany` Comment
+   - Post `belongsTo` User (Setiap post milik satu user)
+   - Post `hasMany` Comment
+   - Comment `belongsTo` User
+   - Comment `belongsTo` Post
+4. Jalankan perintah migrasi lagi untuk membuat tabel posts dan comments di database.
+
+Fase 4: Logika Backend (Controller & Routing)
+1. Buat `PostController` untuk mengurus tampilan depan (Beranda dan Detail Artikel).
+2. Buat `AdminPostController` untuk mengurus fitur CRUD (Create, Read, Update, Delete) artikel di halaman Admin. Pastikan ada logika untuk menyimpan gambar (upload file) dan menghapus file gambar lama jika artikel dihapus atau gambar diupdate.
+3. Buat `CommentController` untuk mengurus penambahan komentar dan penghapusan komentar (oleh admin).
+4. Daftarkan semua URL (Routes) di file `routes/web.php`. Kelompokkan rute untuk admin dan lindungi menggunakan middleware admin yang dibuat di Fase 2.
+
+Fase 5: Pembuatan Tampilan Frontend (Blade Views & Tailwind CSS)
+1. Buat Layout utama (Master Template) yang berisi Navbar dan Footer yang akan dipakai di semua halaman.
+2. Buat halaman Beranda (`welcome.blade.php` atau `home.blade.php`) untuk menampilkan daftar artikel (gambar, judul, cuplikan).
+3. Buat halaman Detail Artikel (`post.show.blade.php`) yang menampilkan isi penuh artikel beserta daftar komentar dan form isi komentar di bawahnya.
+4. Buat halaman Dashboard Admin (daftar artikel berbentuk tabel).
+5. Buat halaman Form Admin (untuk membuat artikel baru dan mengedit artikel).
+6. Jalankan Vite (`npm run dev`) untuk memproses Tailwind CSS agar tampilannya rapi.
+
+Fase 6: Uji Coba (Testing)
+1. Buat akun baru sebagai Admin (bisa diubah rolenya lewat database secara manual dulu untuk testing).
+2. Buat akun baru sebagai User biasa.
+3. Test login sebagai Admin -> buat artikel -> upload gambar -> lihat dashboard.
+4. Test login sebagai User -> baca artikel -> tinggalkan komentar -> coba akses URL admin (pastikan ditolak).
+5. Test sebagai Admin -> hapus komentar user -> edit artikel -> hapus artikel (pastikan gambar juga terhapus).
