@@ -65,6 +65,11 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'lognest' => [
+            'driver' => 'lognest',
+            'level' => 'debug',
+        ],
+
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),

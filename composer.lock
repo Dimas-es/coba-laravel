@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "efc013d7b1ca50dea035fa69d50022c4",
+    "content-hash": "383a8c4f22e9211f875a0f0ef54d1233",
     "packages": [
         {
             "name": "brick/math",
@@ -2029,6 +2029,49 @@
                 }
             ],
             "time": "2026-03-08T20:05:35+00:00"
+        },
+        {
+            "name": "lognest/sdk-laravel",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "./laravel",
+                "reference": "07b6899fbf950af309a8ce8d69621706b3ca4e4e"
+            },
+            "require": {
+                "guzzlehttp/guzzle": "^7.2",
+                "illuminate/http": "^10.0|^11.0|^12.0|^13.0",
+                "illuminate/log": "^10.0|^11.0|^12.0|^13.0",
+                "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+                "monolog/monolog": "^3.0",
+                "php": "^8.1"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "LogNest\\Laravel\\LogNestServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "LogNest\\Laravel\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Dimas",
+                    "email": "dimas@example.com"
+                }
+            ],
+            "description": "LogNest SDK for Laravel with Auto-Instrumentation and Monolog Integration",
+            "transport-options": {
+                "relative": true
+            }
         },
         {
             "name": "monolog/monolog",
@@ -8346,7 +8389,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "lognest/sdk-laravel": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
